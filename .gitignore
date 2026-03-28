@@ -11,3 +11,7 @@ claude-settings/
 memory/
 *.npz
 *.pkl
+.mcp.json
+CLAUDE_DO_NOT_RUN_TESTS.md
+SETUP-ON-LAPTOP.md
+mcp.json
