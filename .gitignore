@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+cart-builder/uploads/
+cart-builder/built_carts/
+cart-builder/settings.json
+cart-builder/static/*.log
+tools/__pycache__/
+tools/*.log
+.claude/
+claude-settings/
+memory/
+*.npz
+*.pkl

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart Builder - Membot Brain Cartridge Builder</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>Cart Builder</h1>
+        <span class="tagline">Build brain cartridges from your documents</span>
+    </header>
+
+    <div class="container">
+        <!-- Drop Zone -->
+        <div class="drop-zone" id="drop-zone">
+            <h2>Drop files here or click to browse</h2>
+            <p>PDF, DOCX, XLSX, TXT, MD, RTF</p>
+            <input type="file" id="file-input" multiple accept=".pdf,.docx,.doc,.xlsx,.xls,.md,.txt,.rtf" hidden>
+        </div>
+
+        <!-- File Cards -->
+        <div class="file-grid" id="file-grid"></div>
+
+        <!-- Pattern 0 Panel -->
+        <div class="pattern0-panel">
+            <h3>Pattern 0 &mdash; Cart Manifest</h3>
+            <pre class="manifest" id="pattern0-manifest">No files uploaded yet.</pre>
+        </div>
+
+        <!-- Build Section -->
+        <div class="build-section">
+            <input type="text" class="cart-name-input" id="cart-name" placeholder="Cart name (e.g. hackathon-demo)" value="hackathon-demo">
+            <button class="btn btn-primary" id="build-btn">Build Cart</button>
+        </div>
+
+        <div class="progress-bar" id="progress-bar">
+            <div class="fill" id="progress-fill"></div>
+        </div>
+        <div class="progress-text" id="progress-text"></div>
+
+        <!-- Search Panel -->
+        <div class="search-panel" id="search-panel">
+            <h3>Test Search</h3>
+            <div class="search-row">
+                <input type="text" class="search-input" id="search-input" placeholder="Search your new cart...">
+                <button class="btn btn-primary" id="search-btn">Search</button>
+            </div>
+            <div class="search-results" id="search-results"></div>
+        </div>
+
+        <!-- My Carts -->
+        <div class="my-carts-panel" id="my-carts-panel">
+            <div class="my-carts-breadcrumb" id="my-carts-breadcrumb">
+                <span class="breadcrumb-root breadcrumb-active">My Carts</span>
+            </div>
+            <div class="carts-list" id="carts-list"><span class="no-carts">No carts built yet.</span></div>
+            <div class="folder-add-section" id="folder-add-section">
+                <div class="folder-add-row">
+                    <input type="text" class="folder-input" id="folder-input" placeholder="Add a cart folder path...">
+                    <button class="btn-small" onclick="openBrowse()">Browse</button>
+                    <button class="btn-small" onclick="addFolder()">Add</button>
+                </div>
+                <div class="folder-browser" id="folder-browser">
+                    <div class="browser-path" id="browser-path"></div>
+                    <div class="browser-list" id="browser-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Deploy Section -->
+        <div class="deploy-section" id="deploy-section">
+            <button class="btn btn-green" id="deploy-btn">Upload to Server</button>
+            <span class="deploy-status" id="deploy-status"></span>
+        </div>
+    </div>
+
+    <!-- Metadata Modal -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal">
+            <h3>Edit Metadata &mdash; <span id="modal-file-name"></span></h3>
+            <label for="modal-owner">Owner</label>
+            <input type="text" id="modal-owner" placeholder="e.g. Engineering Team">
+            <label for="modal-desc">Description</label>
+            <textarea id="modal-desc" placeholder="What is this document about?"></textarea>
+            <label for="modal-tags">Tags (comma-separated)</label>
+            <input type="text" id="modal-tags" placeholder="e.g. security, policy, Q4">
+            <div class="modal-actions">
+                <button class="btn btn-cancel" onclick="closeModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="saveMetadata()">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Status Bar -->
+    <div class="status-bar">
+        <span id="status-files">0 files</span>
+        <span id="status-chunks">0 chunks</span>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

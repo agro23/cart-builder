@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "membot-cloud": {
+      "type": "streamable-http",
+      "url": "http://137.184.227.79:8000/mcp"
+    },
+    "session-memory": {
+      "type": "stdio",
+      "command": "python",
+      "args": [
+        "tools/session_mcp_server.py"
+      ],
+      "env": {
+        "MEMORY_URL": "https://project-you.app/tui-memory",
+        "MEMORY_API_KEY": "YOUR_SESSION_MEMORY_API_KEY"
+      }
+    }
+  }
+}
